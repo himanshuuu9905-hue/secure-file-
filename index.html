@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecureShare - Secure File Sharing Platform</title>
+  
+  <!-- Tailwind CSS with plugins -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  
+  <!-- Tailwind Configuration -->
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "error-container": "#93000a",
+            "on-secondary-fixed": "#00210c",
+            "on-primary-fixed-variant": "#501dbc",
+            "on-tertiary": "#482900",
+            "primary": "#cebdff",
+            "primary-container": "#9b7aff",
+            "primary-fixed-dim": "#cebdff",
+            "surface-tint": "#cebdff",
+            "surface": "#14121b",
+            "surface-dim": "#14121b",
+            "secondary-fixed-dim": "#00e479",
+            "on-error": "#690005",
+            "surface-container-high": "#2b2932",
+            "on-surface": "#e6e0ed",
+            "on-primary": "#380094",
+            "on-error-container": "#ffdad6",
+            "tertiary": "#ffb866",
+            "on-tertiary-fixed": "#2b1700",
+            "error": "#ffb4ab",
+            "on-primary-fixed": "#21005e",
+            "on-primary-container": "#310083",
+            "surface-container-lowest": "#0f0d15",
+            "surface-container-low": "#1d1a23",
+            "tertiary-fixed": "#ffddba",
+            "background": "#030305",
+            "surface-container": "#211e27",
+            "on-secondary-fixed-variant": "#005228",
+            "surface-container-highest": "#36333d",
+            "secondary-fixed": "#60ff99",
+            "outline-variant": "#494454",
+            "on-secondary-container": "#007239",
+            "on-secondary": "#003919",
+            "primary-fixed": "#e8ddff",
+            "outline": "#948ea0",
+            "surface-bright": "#3b3841",
+            "inverse-surface": "#e6e0ed",
+            "secondary-container": "#34ff8d",
+            "secondary": "#f5fff3",
+            "on-surface-variant": "#cbc3d7",
+            "inverse-on-surface": "#322f38",
+            "tertiary-container": "#c9811b",
+            "on-tertiary-container": "#3f2300",
+            "inverse-primary": "#693ed5",
+            "on-tertiary-fixed-variant": "#673d00",
+            "surface-variant": "#36333d",
+            "tertiary-fixed-dim": "#ffb866",
+            "on-background": "#e6e0ed",
+            "accent-violet": "#8A63F8"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          spacing: {
+            "unit": "4px",
+            "lg": "24px",
+            "xs": "4px",
+            "xl": "32px",
+            "gutter": "24px",
+            "sm": "8px",
+            "container-margin": "40px",
+            "md": "16px"
+          },
+          fontFamily: {
+            "headline-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "display-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "mono-md": ["monospace"],
+            "headline-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          fontSize: {
+            "headline-sm": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+            "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500" }],
+            "display-lg": ["48px", { lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "body-md": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            "mono-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+            "headline-lg": ["32px", { lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "headline-md": ["24px", { lineHeight: "32px", fontWeight: "600" }],
+            "body-sm": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+            "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }]
+          }
+        }
+      }
+    };
+  </script>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="text-on-surface antialiased min-h-screen flex flex-col">
+  <!-- Ambient Glow Background (for auth pages) -->
+  <div class="fixed top-0 left-0 w-full h-full pointer-events-none overflow-hidden z-[-1]">
+    <div class="absolute top-[-20%] left-[-10%] w-[60vw] h-[60vw] rounded-full bg-[#8A63F8] opacity-[0.03] blur-[100px]"></div>
+    <div class="absolute bottom-[-20%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-[#8A63F8] opacity-[0.04] blur-[120px]"></div>
+  </div>
+
+  <div id="auth-screen" class="min-h-screen flex items-center justify-center px-md py-xl">
+    <div class="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-lg">
+      <div class="glass-panel rounded-2xl p-lg md:p-xl modal-glow">
+        <div class="mb-lg">
+          <div class="flex items-center gap-sm mb-md">
+            <span class="material-symbols-outlined text-primary text-[28px]">security</span>
+            <span class="font-headline-md text-headline-md font-bold text-primary">SecureShare</span>
+          </div>
+          <p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-[0.18em]">Authentication</p>
+          <h1 class="font-headline-lg text-headline-lg text-on-surface mt-sm">Welcome back</h1>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-sm">Sign in to manage secure uploads, verify documents, and monitor team access.</p>
+        </div>
+
+        <form id="login-form" class="space-y-md">
+          <div>
+            <label for="login-email" class="block font-body-sm text-body-sm text-on-surface-variant mb-xs">Work email</label>
+            <input id="login-email" type="email" class="input-cyber w-full rounded-t-lg px-sm py-sm text-on-surface" placeholder="analyst@company.com" required>
+          </div>
+
+          <div>
+            <label for="login-password" class="block font-body-sm text-body-sm text-on-surface-variant mb-xs">Password</label>
+            <div class="relative">
+              <input id="login-password" type="password" class="input-cyber w-full rounded-t-lg px-sm py-sm pr-12 text-on-surface" placeholder="Enter your password" required>
+              <button type="button" class="absolute right-sm top-1/2 -translate-y-1/2 text-on-surface-variant" onclick="togglePassword('login-password', this)">
+                <span class="material-symbols-outlined text-[20px]">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-sm text-sm">
+            <label class="flex items-center gap-sm text-on-surface-variant">
+              <input type="checkbox" class="form-checkbox rounded border-outline-variant bg-surface-container-high text-primary">
+              Remember me
+            </label>
+            <a href="#" class="text-primary hover:opacity-80">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="w-full btn-primary py-sm rounded-lg font-headline-sm text-headline-sm">Sign in to dashboard</button>
+          <button type="button" id="demo-login" class="w-full border border-outline-variant hover:border-primary text-on-surface py-sm rounded-lg font-body-md text-body-md">
+            Use demo account
+          </button>
+        </form>
+      </div>
+
+      <div class="glass-panel rounded-2xl p-lg md:p-xl flex flex-col justify-between">
+        <div>
+          <p class="font-label-md text-label-md text-primary uppercase tracking-[0.18em]">Security overview</p>
+          <h2 class="font-headline-lg text-headline-lg text-on-surface mt-sm">Protected by enterprise controls</h2>
+        </div>
+
+        <div class="grid grid-cols-2 gap-md mt-lg">
+          <div class="bg-surface-container-high rounded-xl p-md">
+            <div class="font-display-lg text-display-lg text-on-surface">99.97%</div>
+            <div class="font-body-sm text-body-sm text-on-surface-variant">Uptime SLA</div>
+          </div>
+          <div class="bg-surface-container-high rounded-xl p-md">
+            <div class="font-display-lg text-display-lg text-on-surface">2.4M</div>
+            <div class="font-body-sm text-body-sm text-on-surface-variant">Files secured</div>
+          </div>
+          <div class="bg-surface-container-high rounded-xl p-md">
+            <div class="font-display-lg text-display-lg text-on-surface">12ms</div>
+            <div class="font-body-sm text-body-sm text-on-surface-variant">Avg. response</div>
+          </div>
+          <div class="bg-surface-container-high rounded-xl p-md">
+            <div class="font-display-lg text-display-lg text-on-surface">256-bit</div>
+            <div class="font-body-sm text-body-sm text-on-surface-variant">Encryption</div>
+          </div>
+        </div>
+
+        <div class="mt-lg p-md rounded-xl bg-surface-container-high border border-primary/20">
+          <div class="font-body-sm text-body-sm text-primary">Threat status</div>
+          <div class="font-headline-sm text-headline-sm text-on-surface mt-xs">No active incidents detected</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app-shell" class="hidden">
+    <!-- TopAppBar -->
+    <header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-lg h-20 bg-surface/80 backdrop-blur-xl border-b border-outline-variant/20">
+      <div class="flex items-center gap-sm">
+        <span class="material-symbols-outlined text-primary font-headline-md text-headline-md">security</span>
+        <span class="font-headline-md text-headline-md font-bold text-primary">SecureShare</span>
+      </div>
+      <div class="flex items-center gap-md">
+        <button type="button" id="logout-btn" class="px-sm py-xs rounded-lg border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-colors">Log out</button>
+        <div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center border border-outline-variant/20 overflow-hidden">
+          <span class="text-on-surface-variant">👤</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="flex flex-1 pt-20">
+      <!-- Sidebar Navigation (Desktop) -->
+      <aside class="hidden lg:flex flex-col fixed left-0 top-20 bottom-0 z-40 bg-surface-container-low backdrop-blur-md h-[calc(100vh-80px)] w-[280px] border-r border-outline-variant/10 overflow-y-auto">
+        <div class="p-lg border-b border-outline-variant/10 flex items-center gap-md">
+          <div class="w-12 h-12 rounded-full overflow-hidden bg-surface flex-shrink-0">
+            <span class="text-on-surface-variant">👤</span>
+          </div>
+          <div>
+            <div class="font-headline-sm text-headline-sm text-on-surface">Security Analyst</div>
+            <div class="font-body-sm text-body-sm text-on-surface-variant">Enterprise Tier</div>
+            <div class="font-label-md text-label-md text-secondary-container mt-unit">Verified</div>
+          </div>
+        </div>
+        <nav class="flex-1 py-md flex flex-col gap-unit">
+          <a class="data-nav flex items-center gap-md px-lg py-sm text-on-surface-variant hover:bg-surface-container-high transition-all duration-300" data-page="dashboard" href="#dashboard">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="font-body-md text-body-md">Dashboard</span>
+          </a>
+          <a class="data-nav flex items-center gap-md px-lg py-sm text-on-surface-variant hover:bg-surface-container-high transition-all duration-300" data-page="files" href="#files">
+            <span class="material-symbols-outlined">folder_shared</span>
+            <span class="font-body-md text-body-md">My Files</span>
+          </a>
+          <a class="data-nav flex items-center gap-md px-lg py-sm text-on-surface-variant hover:bg-surface-container-high transition-all duration-300" data-page="upload" href="#upload">
+            <span class="material-symbols-outlined">cloud_upload</span>
+            <span class="font-body-md text-body-md font-bold">Upload</span>
+          </a>
+          <a class="data-nav flex items-center gap-md px-lg py-sm text-on-surface-variant hover:bg-surface-container-high transition-all duration-300 mt-auto" data-page="settings" href="#settings">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="font-body-md text-body-md">Settings</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="flex-1 lg:ml-[280px] w-full max-w-full pb-24 md:pb-container-margin">
+        <section id="dashboard" class="p-md md:p-container-margin max-w-[1200px] mx-auto">
+          <div class="mb-lg">
+            <h1 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Dashboard</h1>
+            <p class="font-body-md text-body-md text-on-surface-variant">Your secure transfer center and risk overview.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-md mb-lg">
+            <div class="glass-panel rounded-xl p-md">
+              <div class="font-label-md text-label-md text-on-surface-variant">Files Uploaded</div>
+              <div class="font-display-lg text-display-lg text-on-surface mt-sm">1,284</div>
+              <div class="font-body-sm text-body-sm mt-xs text-secondary-container">+12% from last week</div>
+            </div>
+            <div class="glass-panel rounded-xl p-md">
+              <div class="font-label-md text-label-md text-on-surface-variant">Encrypted Shares</div>
+              <div class="font-display-lg text-display-lg text-on-surface mt-sm">428</div>
+              <div class="font-body-sm text-body-sm mt-xs text-secondary-container">+18 active links</div>
+            </div>
+            <div class="glass-panel rounded-xl p-md">
+              <div class="font-label-md text-label-md text-on-surface-variant">Threat Alerts</div>
+              <div class="font-display-lg text-display-lg text-on-surface mt-sm">03</div>
+              <div class="font-body-sm text-body-sm mt-xs text-error">2 resolved today</div>
+            </div>
+            <div class="glass-panel rounded-xl p-md">
+              <div class="font-label-md text-label-md text-on-surface-variant">Storage Used</div>
+              <div class="font-display-lg text-display-lg text-on-surface mt-sm">45GB</div>
+              <div class="font-body-sm text-body-sm mt-xs text-primary">72% of plan</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-lg">
+            <div class="glass-panel rounded-xl p-md xl:col-span-2">
+              <h2 class="font-headline-sm text-headline-sm text-on-surface mb-md">Recent activity</h2>
+              <div class="space-y-sm">
+                <div class="flex items-center justify-between border-b border-outline-variant/10 pb-sm">
+                  <div>
+                    <div class="font-body-md text-body-md text-on-surface">Quarterly security briefing.pdf</div>
+                    <div class="font-body-sm text-body-sm text-on-surface-variant">Encrypted and shared to Finance team</div>
+                  </div>
+                  <span class="font-label-md text-label-md text-secondary-container">2h ago</span>
+                </div>
+                <div class="flex items-center justify-between border-b border-outline-variant/10 pb-sm">
+                  <div>
+                    <div class="font-body-md text-body-md text-on-surface">Client-handbook-v5.docx</div>
+                    <div class="font-body-sm text-body-sm text-on-surface-variant">Download approved by compliance</div>
+                  </div>
+                  <span class="font-label-md text-label-md text-primary">5h ago</span>
+                </div>
+                <div class="flex items-center justify-between border-b border-outline-variant/10 pb-sm">
+                  <div>
+                    <div class="font-body-md text-body-md text-on-surface">Infrastructure diagram.png</div>
+                    <div class="font-body-sm text-body-sm text-on-surface-variant">Protected link expired after 24h</div>
+                  </div>
+                  <span class="font-label-md text-label-md text-on-surface-variant">1d ago</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-xl p-md">
+              <h2 class="font-headline-sm text-headline-sm text-on-surface mb-md">Security posture</h2>
+              <div class="space-y-md">
+                <div>
+                  <div class="flex justify-between items-center mb-xs">
+                    <span class="font-body-sm text-body-sm text-on-surface-variant">Encryption coverage</span>
+                    <span class="font-body-sm text-body-sm text-primary">96%</span>
+                  </div>
+                  <div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+                    <div class="bg-primary h-full" style="width: 96%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between items-center mb-xs">
+                    <span class="font-body-sm text-body-sm text-on-surface-variant">Access compliance</span>
+                    <span class="font-body-sm text-body-sm text-secondary-container">88%</span>
+                  </div>
+                  <div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+                    <div class="bg-secondary-container h-full" style="width: 88%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between items-center mb-xs">
+                    <span class="font-body-sm text-body-sm text-on-surface-variant">Policy adherence</span>
+                    <span class="font-body-sm text-body-sm text-on-surface">92%</span>
+                  </div>
+                  <div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+                    <div class="bg-accent-violet h-full" style="width: 92%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Page: Upload -->
+        <section id="upload" class="p-md md:p-container-margin max-w-[1200px] mx-auto hidden">
+        <div class="mb-lg">
+          <h1 class="font-headline-lg text-headline-lg text-on-surface mb-xs">Secure Upload</h1>
+          <p class="font-body-md text-body-md text-on-surface-variant">Encrypt and transfer files with enterprise-grade security.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
+          <!-- Upload Area -->
+          <div class="lg:col-span-2 flex flex-col gap-lg">
+            <!-- Drag & Drop Zone -->
+            <div class="glass-panel rounded-xl border-2 border-dashed border-outline-variant p-xl flex flex-col items-center justify-center text-center min-h-[300px] transition-all duration-200 cursor-pointer hover:border-primary" id="upload-zone">
+              <span class="material-symbols-outlined text-[64px] text-primary mb-md" style="font-variation-settings: 'FILL' 1;">cloud_upload</span>
+              <h2 class="font-headline-md text-headline-md text-on-surface mb-sm">Drag & Drop files here</h2>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mb-lg">or click to browse from your device</p>
+              <button class="bg-accent-violet hover:bg-primary-container text-white font-body-md text-body-md px-lg py-sm rounded-lg transition-colors flex items-center gap-sm">
+                <span class="material-symbols-outlined">search</span>
+                Browse Files
+              </button>
+            </div>
+
+            <!-- Upload Queue -->
+            <div class="glass-panel rounded-xl p-md" id="upload-queue-container">
+              <h3 class="font-headline-sm text-headline-sm text-on-surface mb-md">Upload Queue</h3>
+              <div id="upload-queue-list"></div>
+            </div>
+          </div>
+
+          <!-- Settings Sidebar -->
+          <div class="flex flex-col gap-md">
+            <!-- Access Policy -->
+            <div class="glass-panel rounded-xl p-md">
+              <h3 class="font-headline-sm text-headline-sm text-on-surface mb-sm flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[20px]">lock</span>
+                Access Policy
+              </h3>
+              <div class="flex flex-col gap-sm mt-md">
+                <label class="flex items-center gap-md p-sm rounded-lg bg-surface-container-high border border-primary/30 cursor-pointer">
+                  <input type="radio" name="access" value="private" checked class="form-radio" />
+                  <div class="flex-1">
+                    <div class="font-body-sm text-body-sm text-on-surface font-medium">Private</div>
+                    <div class="font-label-md text-label-md text-on-surface-variant text-[10px]">Only you can access</div>
+                  </div>
+                  <span class="material-symbols-outlined text-on-surface-variant text-[18px]">person</span>
+                </label>
+                <label class="flex items-center gap-md p-sm rounded-lg hover:bg-surface-container-high border border-transparent transition-colors cursor-pointer">
+                  <input type="radio" name="access" value="internal" class="form-radio" />
+                  <div class="flex-1">
+                    <div class="font-body-sm text-body-sm text-on-surface font-medium">Shared (Internal)</div>
+                    <div class="font-label-md text-label-md text-on-surface-variant text-[10px]">Accessible by team</div>
+                  </div>
+                  <span class="material-symbols-outlined text-on-surface-variant text-[18px]">group</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Link Expiration -->
+            <div class="glass-panel rounded-xl p-md">
+              <h3 class="font-headline-sm text-headline-sm text-on-surface mb-sm flex items-center gap-sm">
+                <span class="material-symbols-outlined text-[20px]">timer</span>
+                Link Expiration
+              </h3>
+              <select class="w-full bg-surface-container-high border-b-2 border-transparent focus:border-accent-violet text-on-surface font-body-sm text-body-sm rounded-t-lg p-sm focus:ring-0 transition-colors mt-sm" id="expiration-select">
+                <option value="10m">10 Minutes</option>
+                <option value="30m">30 Minutes</option>
+                <option value="1h" selected>1 Hour</option>
+                <option value="24h">24 Hours</option>
+              </select>
+            </div>
+
+            <!-- Action Button -->
+            <button type="button" class="w-full bg-accent-violet hover:bg-primary-container text-white font-headline-sm text-headline-sm py-sm rounded-lg transition-colors flex items-center justify-center gap-sm mt-auto glow-violet" id="encrypt-btn">
+              <span class="material-symbols-outlined">encrypted</span>
+              Encrypt & Upload
+            </button>
+
+            <!-- Generate Link Button -->
+            <button type="button" class="w-full bg-primary hover:bg-primary-container text-on-primary font-headline-sm text-headline-sm py-sm rounded-lg transition-colors flex items-center justify-center gap-sm mt-md" id="generate-link-btn">
+              <span class="material-symbols-outlined">link</span>
+              Generate Secure Link
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Page: My Files -->
+      <section id="files" class="p-md md:p-container-margin max-w-[1200px] mx-auto hidden">
+        <h1 class="font-headline-lg text-headline-lg text-on-surface mb-lg">File Explorer</h1>
+
+        <!-- Tabs -->
+        <div class="flex gap-lg border-b border-outline-variant/20 mb-lg">
+          <button class="file-tab pb-sm border-b-2 border-primary text-primary font-body-md text-body-md font-semibold transition-colors" onclick="switchFileTab('my-files', event)">
+            My Files
+          </button>
+          <button class="file-tab pb-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-body-md text-body-md transition-colors" onclick="switchFileTab('shared-files', event)">
+            Shared Files
+          </button>
+        </div>
+
+        <p class="font-body-sm text-body-sm text-on-surface-variant mb-lg">Manage your secure documents and shared assets.</p>
+
+        <!-- File Statistics -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-md mb-xl">
+          <div class="bg-white/[0.03] border border-white/10 rounded-xl p-md">
+            <div class="font-label-md text-label-md text-on-surface-variant mb-sm">Total Storage Used</div>
+            <div class="font-display-lg text-display-lg text-on-surface">45<span class="text-headline-md text-on-surface-variant">GB</span></div>
+            <div class="w-full bg-surface-container-high h-1 mt-md rounded-full overflow-hidden">
+              <div class="bg-primary h-full w-[45%]"></div>
+            </div>
+          </div>
+          <div class="bg-white/[0.03] border border-white/10 rounded-xl p-md">
+            <div class="font-label-md text-label-md text-on-surface-variant mb-sm">Encrypted Assets</div>
+            <div class="font-display-lg text-display-lg text-on-surface">1,204</div>
+            <div class="font-body-sm text-body-sm text-secondary-container mt-xs flex items-center gap-xs">
+              <span class="material-symbols-outlined text-[16px]">lock</span> 100% Secured
+            </div>
+          </div>
+        </div>
+
+        <!-- File List -->
+        <div class="flex flex-col gap-xs">
+          <!-- Files will be rendered here by JavaScript -->
+        </div>
+      </section>
+
+      <section id="settings" class="p-md md:p-container-margin max-w-[1200px] mx-auto hidden">
+        <h1 class="font-headline-lg text-headline-lg text-on-surface mb-lg">Settings</h1>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
+          <div class="glass-panel rounded-xl p-md">
+            <h2 class="font-headline-sm text-headline-sm text-on-surface mb-md">Security preferences</h2>
+            <div class="space-y-md">
+              <label class="flex items-center justify-between gap-md">
+                <span class="font-body-md text-body-md text-on-surface">Require 2FA</span>
+                <input type="checkbox" checked class="form-checkbox rounded border-outline-variant bg-surface-container-high text-primary">
+              </label>
+              <label class="flex items-center justify-between gap-md">
+                <span class="font-body-md text-body-md text-on-surface">Auto-expire shared links</span>
+                <input type="checkbox" checked class="form-checkbox rounded border-outline-variant bg-surface-container-high text-primary">
+              </label>
+              <label class="flex items-center justify-between gap-md">
+                <span class="font-body-md text-body-md text-on-surface">Email breach alerts</span>
+                <input type="checkbox" class="form-checkbox rounded border-outline-variant bg-surface-container-high text-primary">
+              </label>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-xl p-md">
+            <h2 class="font-headline-sm text-headline-sm text-on-surface mb-md">Account</h2>
+            <div class="space-y-sm font-body-md text-body-md text-on-surface-variant">
+              <div>Owner: Security Analyst</div>
+              <div>Tier: Enterprise</div>
+              <div>Last login: Today at 9:42 AM</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Navigation (Bottom) -->
+  <nav class="lg:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-md py-sm bg-surface-container/90 backdrop-blur-lg rounded-t-xl border-t border-outline-variant/20 shadow-lg">
+    <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-bright p-unit rounded-xl transition-colors" href="#dashboard">
+      <span class="material-symbols-outlined">home</span>
+      <span class="font-label-md text-label-md mt-xs">Home</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-bright p-unit rounded-xl transition-colors" href="#files">
+      <span class="material-symbols-outlined">folder</span>
+      <span class="font-label-md text-label-md mt-xs">Files</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-primary bg-primary-container/20 rounded-xl p-unit scale-90 transition-all duration-150" href="#upload">
+      <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+      <span class="font-label-md text-label-md mt-xs font-bold">Upload</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-bright p-unit rounded-xl transition-colors" href="#settings">
+      <span class="material-symbols-outlined">person</span>
+      <span class="font-label-md text-label-md mt-xs">Profile</span>
+    </a>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>

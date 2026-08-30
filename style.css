@@ -1,0 +1,124 @@
+* { box-sizing: border-box; }
+
+body {
+  background-color: #030305;
+  color: #e6e0ed;
+  font-family: 'Inter', sans-serif;
+  min-height: 100dvh;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-panel-interactive:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.accent-violet {
+  color: #8A63F8;
+}
+
+.bg-accent-violet {
+  background-color: #8A63F8;
+}
+
+.glow-violet {
+  box-shadow: 0 0 20px rgba(138, 99, 248, 0.2);
+}
+
+.upload-zone-drag {
+  background-color: rgba(138, 99, 248, 0.1);
+  border-color: #8A63F8;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #030305;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(138, 99, 248, 0.5);
+}
+
+.input-cyber {
+  background: rgba(255, 255, 255, 0.02);
+  border: none;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.2s ease-in-out;
+}
+
+.input-cyber:focus {
+  border-bottom-color: #8A63F8;
+  outline: none;
+  box-shadow: 0 4px 15px -3px rgba(138, 99, 248, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.btn-primary {
+  background-color: #8A63F8;
+  color: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 20px rgba(138, 99, 248, 0.4);
+  transform: translateY(-1px);
+}
+
+.view-transition {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.hidden-view {
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transform: translateX(20px);
+}
+
+.active-view {
+  opacity: 1;
+  pointer-events: auto;
+  position: relative;
+  transform: translateX(0);
+}
+
+.strength-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  flex: 1;
+}
+
+.strength-fill {
+  height: 100%;
+  width: 0;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.glow-hover {
+  transition: all 0.2s ease;
+}
+
+.glow-hover:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(138, 99, 248, 0.3);
+}
+
+.modal-glow {
+  box-shadow: 0px 10px 40px rgba(138, 99, 248, 0.15);
+}
